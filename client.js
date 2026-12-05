@@ -2,7 +2,6 @@ import { css } from "./styles.js";
 import * as data from "./content.js";
 import { h, icon, link } from "./dom.js";
 import { mountTerminal } from "./terminal.js";
-import { startBackground } from "./background.js";
 
 const { profile, stats, education, experience, projects, skills, certifications, learning, recommendations } = data;
 
@@ -552,11 +551,6 @@ export default {
     // Background layers, back to front: color glows (they drift unless in static mode), then
     // the flowing chart lines.
     document.body.append(h("div", { class: "aurora", "aria-hidden": "true" }, h("i"), h("i"), h("i")));
-    if (!staticMode) {
-      const canvas = h("canvas", { class: "waves", "aria-hidden": "true" });
-      document.body.append(canvas);
-      startBackground(canvas);
-    }
     document.body.append(page);
     // Exported files have embedded-file links removed, so the button would do nothing there.
     showResume(isExport ? null : assets.resume);

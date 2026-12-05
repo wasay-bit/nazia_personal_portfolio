@@ -5,7 +5,7 @@
 //
 // The palette is three colors, given as "r,g,b" so they can be used at any opacity: --v violet
 // (links, labels), --g gold (dates, markers) and --c coral (the featured job and "current"
-// markers). background.js repeats the same three.
+// markers).
 
 export const css = `
 :root{
@@ -40,8 +40,7 @@ h1,h2,h3{font-family:var(--serif); font-weight:500; margin:0}
 .ico{display:inline-flex; font-size:1.05em; line-height:0}
 .label{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
 
-/* background: a dot matrix (on body), three slowly drifting color glows, and the flowing
-   chart lines drawn by background.js on the canvas */
+/* background: a dot matrix (on body) under three slowly drifting color glows */
 .aurora{position:fixed; top:0; left:0; width:100%; height:100%; max-height:1400px; pointer-events:none; z-index:0; overflow:hidden}
 .aurora i{position:absolute; border-radius:50%; will-change:transform}
 .aurora i:nth-child(1){width:70vw; height:70vw; min-width:520px; min-height:520px; left:-22vw; top:-26vw;
@@ -122,7 +121,7 @@ canvas.waves{position:fixed; top:0; left:0; width:100%; pointer-events:none; z-i
 
 /* sections: full-width bands, every other one tinted */
 .band{padding:88px 0}
-.band.tint{background:var(--tint); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.band.tint{background:none; border:0}
 .head{text-align:center; margin-bottom:46px}
 .eyebrow{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:12px}
 h2{font-size:clamp(34px,5.4vw,58px); line-height:1.08; letter-spacing:-.02em}
