@@ -5,6 +5,10 @@ import { mountTerminal } from "./terminal.js";
 
 const { profile, stats, education, experience, projects, skills, certifications, learning, recommendations } = data;
 
+// The browser-tab icon, drawn as SVG so no image file is needed.
+const FAVICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a995ff"/><stop offset=".55" stop-color="#ff8fa3"/><stop offset="1" stop-color="#ffc46b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0a14"/><text x="32" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-style="italic" fill="url(#g)">N</text></svg>';
+
 // Each section: its id, its name in the menu, the small line above its heading, its heading.
 const SECTIONS = [
   ["about", "About", "Who I Am", "About"],
@@ -520,6 +524,8 @@ export default {
       h("meta", { name: "theme-color", content: "#0b0a14" }),
     );
     document.head.append(h("style", {}, css));
+    // The browser-tab icon: an "N" in the page's violet, coral and gold.
+    document.head.append(h("link", { rel: "icon", type: "image/svg+xml", href: "data:image/svg+xml," + encodeURIComponent(FAVICON_SVG) }));
     document.body.classList.toggle("static", staticMode);
     shown = SECTIONS.filter(([id]) => {
       if (id === "terminal") return !isExport;
